@@ -1,0 +1,279 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 30px;
+  background: linear-gradient(135deg, #9a8757 0%, #c5a065 100%);
+  min-height: 100vh;
+}
+
+h1 {
+  text-align: center;
+  color: white;
+}
+
+/* Added navigation for customer pages */
+nav {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  background: rgba(0,0,0,0.3);
+  padding: 15px;
+  border-radius: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+nav button {
+  padding: 10px 20px;
+  background: white;
+  color: #2c3046;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+nav button:hover {
+  background: #fde677;
+  color: white;
+  transform: scale(1.05);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: white;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+th { background: #333; color: white; }
+
+input, button {
+  padding: 8px;
+  margin: 5px;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+}
+
+button { cursor: pointer; }
+button:hover { opacity: 0.8; }
+
+/* Added page container styling */
+.page {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  max-width: 800px;
+  margin: 0 auto 20px;
+}
+
+.page h2 {
+  color: #e19912;
+  text-align: center;
+  margin-top: 0;
+}
+
+/* Added menu grid styling for customers */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.menu-item {
+  background: white;
+  border: 2px solid #f1c147;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.menu-item:hover {
+  background: #eabc66;
+  color: white;
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(228, 154, 5, 0.645);
+}
+
+.menu-item-name {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.menu-item-price {
+  font-size: 18px;
+  color: #1f1f20;
+  font-weight: bold;
+}
+
+.menu-item:hover .menu-item-price {
+  color: white;
+}
+
+.menu-item-size {
+  font-size: 12px;
+  color: #999;
+}
+
+.menu-item:hover .menu-item-size {
+  color: rgba(255,255,255,0.8);
+}
+
+/* Added booking form styling */
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form button {
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #2e2d2b;
+  font-size: 14px;
+}
+
+.booking-form button {
+  background: #c8a74f;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.booking-form button:hover {
+  background: #be914f;
+}
+
+#bookStatusMessage {
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+  text-align: center;
+}
+
+#bookStatusMessage.error { 
+  background: #f8d7da; 
+  color: #721c24; 
+}
+
+#bookStatusMessage.success { 
+  background: #d4edda; 
+  color: #155724; 
+}
+
+/* Added loyalty card styling */
+.loyalty-card {
+  background: linear-gradient(135deg, #c89e43 0%, #cda43b 100%);
+  color: white;
+  padding: 30px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.loyalty-card input {
+  border: 2px solid white;
+  background: rgba(209, 207, 207, 0.744);
+  color: white;
+}
+
+.loyalty-card input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+.loyalty-card button {
+  background: white;
+  color: #696e83;
+  margin-top: 10px;
+}
+
+.loyalty-card button:hover {
+  background: #f0f0f0;
+}
+
+.points-box {
+  background: white;
+  color: #d89e20;
+  padding: 20px;
+  border-radius: 10px;
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  margin: 20px 0;
+}
+
+/* Added wheel spinner styling */
+.wheel-container {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.wheel {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+#wheelCanvas {
+  border-radius: 50%;
+  box-shadow: 0 5px 20px rgba(198, 143, 24, 0.359);
+}
+
+#spinBtn {
+  padding: 15px 40px;
+  font-size: 18px;
+  background: linear-gradient(135deg, #cf9b0b 0%, #f5d469 100%);
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+
+#spinBtn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 5px 20px rgba(224, 166, 79, 0.197);
+}
+
+#spinBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: scale(1);
+}
+
+#wheelResult {
+  color: #cc7b11;
+  font-size: 20px;
+  font-weight: bold;
+  min-height: 30px;
+}
+
+#addForm {
+  margin-bottom: 20px;
+  text-align: center;
+  background: #fff;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#menuTable { border-radius: 10px; overflow: hidden; }
+
+.error { color: red; text-align: center; margin: 10px 0; }
+.success { color: green; text-align: center; margin: 10px 0; }

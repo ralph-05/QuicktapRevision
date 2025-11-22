@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="../firebase.js"></script>
+</head>
+
+<body>
+  <h1>Admin Dashboard</h1>
+
+  <nav>
+    <button onclick="showPage('menu')">Menu Editor</button>
+    <button onclick="showPage('wheel')">Wheel of Drinks</button>
+    <button onclick="showPage('bookings')">Customer Bookings</button>
+    <button onclick="showPage('trending')">Trending Products</button>
+  </nav>
+
+  <!-- MENU PAGE -->
+  <div id="menu" class="page">
+    <h2>Menu Management</h2>
+    <div id="statusMessage"></div>
+    <div id="addForm">
+      <select id="category_id">
+        <option value="1">Coffee</option>
+        <option value="2">Non-coffee</option>
+        <option value="3">Frappe</option>
+        <option value="4">Soda</option>
+        <option value="5">Pastries</option>
+      </select>
+      <input type="number" id="product_id" placeholder="Product ID">
+      <input type="text" id="product_name" placeholder="Product Name">
+      <input type="number" id="product_price" placeholder="Price">
+      <input type="text" id="size" placeholder="Size">
+      <button id="addBtn">Add Product</button>
+    </div>
+    <table id="menuTable">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Size</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="menuBody"></tbody>
+    </table>
+  </div>
+
+  <!-- WHEEL OF DRINKS PAGE -->
+  <div id="wheel" class="page" style="display:none">
+    <h2>Wheel of Drinks</h2>
+    <div id="wheelStatusMessage"></div>
+    <!-- Added form to input drink names for the wheel -->
+    <div id="wheelForm">
+      <input type="text" id="wheelDrinkName" placeholder="Enter drink name">
+      <button id="addWheelBtn">Add to Wheel</button>
+    </div>
+    <table id="wheelTable">
+      <thead>
+        <tr>
+          <th>Drink Name</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="wheelBody"></tbody>
+    </table>
+  </div>
+
+  <!-- CUSTOMER BOOKINGS PAGE -->
+  <div id="bookings" class="page" style="display:none">
+    <h2>Customer Bookings & Pre-orders</h2>
+    <!-- Added calendar view for bookings -->
+    <div class="calendar-container">
+      <h3>Calendar View</h3>
+      <div id="calendarNav">
+        <button onclick="prevMonth()">← Previous</button>
+        <span id="monthYear"></span>
+        <button onclick="nextMonth()">Next →</button>
+      </div>
+      <table id="calendar" class="calendar-table">
+        <thead>
+          <tr>
+            <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+          </tr>
+        </thead>
+        <tbody id="calendarBody"></tbody>
+      </table>
+    </div>
+    <h3>All Bookings</h3>
+    <table id="bookingsTable">
+      <thead>
+        <tr>
+          <th>Customer Name</th>
+          <th>Date</th>
+          <th>Type</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="bookingsBody"></tbody>
+    </table>
+  </div>
+
+  <!-- TRENDING PRODUCTS PAGE -->
+  <div id="trending" class="page" style="display:none">
+    <h2>Trending Products (By Sales)</h2>
+    <!-- Added chart-like display for trending products -->
+    <div id="trendingContainer"></div>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+
+  <script>
+    function showPage(pg) {
+      document.querySelectorAll('.page').forEach(p => p.style.display='none');
+      document.getElementById(pg).style.display='block';
+      if (pg === 'bookings') renderCalendar();
+      if (pg === 'trending') loadTrending();
+    }
+  </script>
+</body>
+</html>

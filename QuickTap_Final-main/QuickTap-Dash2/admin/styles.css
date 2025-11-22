@@ -1,0 +1,190 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: #d7b066d6;
+}
+
+h1 { 
+  text-align: center; 
+  margin-bottom: 20px;
+}
+
+nav {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  background: #333;
+  padding: 15px;
+  border-radius: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+nav button {
+  padding: 10px 20px;
+  background: #bb8f4e;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+nav button:hover {
+  background: #f5dc8c;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: white;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+th { background: #333; color: white; }
+
+input, button, select {
+  padding: 8px;
+  margin: 5px;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+}
+
+button { cursor: pointer; }
+button:hover { opacity: 0.8; }
+
+#addForm, #wheelForm {
+  margin-bottom: 20px;
+  text-align: center;
+  background: #fff;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#menuTable, #wheelTable, #bookingsTable { 
+  border-radius: 10px; 
+  overflow: hidden; 
+}
+
+.error { color: red; text-align: center; margin: 10px 0; }
+.success { color: green; text-align: center; margin: 10px 0; }
+
+/* Added calendar styling */
+.calendar-container {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#calendarNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+#calendarNav button {
+  padding: 8px 15px;
+  background: #424644;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#calendarNav button:hover {
+  background: #4a4f52;
+}
+
+#monthYear {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.calendar-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.calendar-table th {
+  background: #3f4447;
+  color: white;
+  padding: 10px;
+}
+
+.calendar-table td {
+  padding: 15px;
+  border: 1px solid #ddd;
+  height: 60px;
+  vertical-align: top;
+  background: white;
+}
+
+.calendar-table td:hover {
+  background: #f0f0f0;
+}
+
+.calendar-table .other-month {
+  color: #ccc;
+}
+
+.calendar-table .has-booking {
+  background: #c8e6c9;
+}
+
+/* Added trending products styling */
+#trendingContainer {
+  display: grid;
+  gap: 20px;
+}
+
+.trending-item {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.trending-bar {
+  flex: 1;
+  height: 30px;
+  background: linear-gradient(90deg, #0078d4, #00d4ff);
+  border-radius: 5px;
+  margin: 0 20px;
+  position: relative;
+}
+
+.trending-bar-text {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.trending-name {
+  min-width: 150px;
+  font-weight: bold;
+}
+
+.trending-sales {
+  min-width: 80px;
+  text-align: right;
+}

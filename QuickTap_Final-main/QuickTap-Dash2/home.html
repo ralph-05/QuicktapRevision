@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>QuickTap Dashboard</title>
+  <style>
+    body { display:flex; justify-content:center; align-items:center; height:100vh; font-family:Arial; background:#f2f2f2; }
+    .box { background:white; padding:30px; border-radius:10px; text-align:center; width:300px; 
+           box-shadow:0 3px 8px rgba(0,0,0,0.15); }
+    select, button { width:100%; padding:12px; margin-top:10px; font-size:18px; }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h2>Select Dashboard</h2>
+    <select id="role">
+      <option value="">Choose Role</option>
+      <option value="admin">Admin</option>
+      <option value="cashier">Cashier</option>
+      <option value="customer">Customer</option>
+    </select>
+
+    <button onclick="enterPage()">Enter</button>
+    <div id="msg"></div>
+  </div>
+
+<script>
+function enterPage() {
+  const r = document.getElementById("role").value;
+  if (!r) { document.getElementById("msg").innerHTML="<p style='color:red'>Select a role</p>"; return; }
+
+  if (r === "admin") window.location.href = "admin/index.html";
+  if (r === "cashier") window.location.href = "cashier/cashier.html";
+  if (r === "customer") window.location.href = "customer/customer.html";
+}
+</script>
+</body>
+</html>
